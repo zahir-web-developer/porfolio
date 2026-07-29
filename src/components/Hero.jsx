@@ -1,129 +1,57 @@
 export default function Hero() {
-  const handleScroll = (href) => {
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+  const scrollTo = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
-    <section className="hero section" id="home">
-      {/* Background Orbs */}
-      <div className="hero-bg">
-        <div className="hero-orb hero-orb-1" />
-        <div className="hero-orb hero-orb-2" />
-        <div className="hero-orb hero-orb-3" />
-      </div>
+    <section className="hero-wrap" id="home">
 
-      <div className="container">
-        <div className="hero-grid">
-          {/* Content */}
-          <div className="hero-content">
-            <h1 className="hero-title">
-              Hi, I&apos;m
-              <span className="hero-title-name">Muhammad Zahir</span>
-              As-Sajjad
+      {/* ─── Full-screen Photo Hero ─── */}
+      <div className="hero-photo-section">
+
+        {/* Background photo */}
+        <div className="hero-photo-bg">
+          <img src="/hero-bg.png" alt="Muhammad Zahir" className="hero-photo-img" />
+          <div className="hero-photo-overlay" />
+        </div>
+
+        {/* Bottom content layer */}
+        <div className="hero-photo-bottom page-pad">
+
+          {/* Bottom Left: copyright + big name */}
+          <div className="hero-photo-left">
+            <span className="hero-copyright">©2026</span>
+            <h1 className="hero-big-name">
+              Zahir<span className="hero-name-asterisk">*</span>
             </h1>
-
-            <p className="hero-role">
-              <span>Frontend Developer</span> &amp; UI/UX Designer
-            </p>
-
-            <p className="hero-description">
-              Experienced in building responsive web and mobile applications using
-              HTML, CSS, JavaScript, and Flutter. I specialize in crafting intuitive
-              user interfaces from Figma designs, with solid backend skills in PHP,
-              Laravel, and MySQL.
-            </p>
-
-            <div className="hero-actions">
-              <a
-                href="#projects"
-                className="btn btn-primary"
-                onClick={(e) => { e.preventDefault(); handleScroll('#projects') }}
-              >
-                View My Work
-              </a>
-              <a
-                href="#contact"
-                className="btn btn-outline"
-                onClick={(e) => { e.preventDefault(); handleScroll('#contact') }}
-              >
-                Contact Me
-              </a>
-            </div>
-
-            <div className="hero-stats">
-              <div className="hero-stat">
-                <div className="hero-stat-value">2+</div>
-                <div className="hero-stat-label">Years Experience</div>
-              </div>
-              <div className="hero-stat">
-                <div className="hero-stat-value">10+</div>
-                <div className="hero-stat-label">Projects Completed</div>
-              </div>
-              <div className="hero-stat">
-                <div className="hero-stat-value">3</div>
-                <div className="hero-stat-label">Awards Won</div>
-              </div>
-              <div className="hero-stat">
-                <div className="hero-stat-value">100+</div>
-                <div className="hero-stat-label">Students Trained</div>
-              </div>
-            </div>
           </div>
 
-          {/* Visual */}
-          <div className="hero-visual">
-            <div className="hero-avatar-wrap">
-              {/* Spinning Ring */}
-              <div className="hero-avatar-ring">
-                <div className="hero-avatar-ring-inner" />
-              </div>
-
-              {/* Avatar */}
-              <div className="hero-avatar">
-                <img
-                  src="/zahir.png"
-                  alt="Muhammad Zahir As-Sajjad"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    position: 'relative',
-                    zIndex: 2
-                  }}
-                />
-              </div>
-
-              {/* Floating Tags */}
-              <div className="hero-float-tag">
-                <span className="hero-float-tag-icon">⚡</span>
-                Laravel
-              </div>
-              <div className="hero-float-tag">
-                <span className="hero-float-tag-icon">🎨</span>
-                UI/UX Design
-              </div>
-              <div className="hero-float-tag">
-                <span className="hero-float-tag-icon">📱</span>
-                Flutter
-              </div>
-              <div className="hero-float-tag">
-                <span className="hero-float-tag-icon">🏆</span>
-                Award Winner
-              </div>
+          {/* Bottom Right: globe icon + bio + scroll cta */}
+          <div className="hero-photo-right">
+            <div className="hero-bio-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
             </div>
+            <p className="hero-bio-text">
+              Hi, I am Zahir® I'm a Frontend Developer &amp; UI/UX Designer building
+              pixel-perfect interfaces with over a year of experience in the field.
+            </p>
+            <button
+              className="hero-scroll-cta"
+              onClick={() => scrollTo('projects')}
+              aria-label="Scroll to explore"
+            >
+              <span>Scroll to explore</span>
+              <span className="hero-scroll-arrow">↓</span>
+            </button>
           </div>
+
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div
-        className="hero-scroll"
-        onClick={() => handleScroll('#about')}
-      >
-        <div className="hero-scroll-line" />
-        <span>scroll</span>
-      </div>
     </section>
   )
 }

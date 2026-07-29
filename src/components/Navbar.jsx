@@ -1,51 +1,74 @@
 import { useState, useEffect } from 'react'
 
 const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Awards', href: '#awards' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home',    num: '01', href: '#home' },
+  { label: 'Work',    num: '02', href: '#projects' },
+  { label: 'About',   num: '03', href: '#about' },
+  { label: 'Contact', num: '04', href: '#contact' },
 ]
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState('')
+  const [activeSection, setActiveSection] = useState('home')
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
+    // Track scroll state for navbar background
+    const handleScroll = () => setScrolled(window.scrollY > 60)
+    window.addEventListener('scroll', handleScroll, { passive: true })
 
-      // Active section detection
-      const sections = navLinks.map(l => l.href.slice(1))
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i])
-        if (el && window.scrollY >= el.offsetTop - 120) {
-          setActiveSection(sections[i])
-          break
+    // Use IntersectionObserver for accurate active section detection
+    const sectionIds = navLinks.map(l => l.href.slice(1))
+    const observers = []
+
+    sectionIds.forEach(id => {
+      const el = document.getElementById(id)
+      if (!el) return
+
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setActiveSection(id)
+          }
+        },
+        {
+          // Trigger when section top crosses the upper 40% of viewport
+          rootMargin: '-10% 0px -55% 0px',
+          threshold: 0,
         }
-      }
+      )
+      observer.observe(el)
+      observers.push(observer)
+    })
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      observers.forEach(o => o.disconnect())
     }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   const handleNav = (href) => {
     setMenuOpen(false)
     const el = document.querySelector(href)
     if (el) el.scrollIntoView({ behavior: 'smooth' })
+    else window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
     <>
+
       <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
         <div className="navbar-inner">
-          <span className="navbar-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            ZA.
+
+          {/* ── Logo ── */}
+          <span
+            className="navbar-logo"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          >
+            Moezzz<span className="navbar-logo-star">*</span>
           </span>
 
+          {/* ── Center Links ── */}
           <ul className="navbar-links">
             {navLinks.map(link => (
               <li key={link.href}>
@@ -55,19 +78,28 @@ export default function Navbar() {
                   onClick={(e) => { e.preventDefault(); handleNav(link.href) }}
                 >
                   {link.label}
+                  <sup className="navbar-link-num">{link.num}</sup>
                 </a>
               </li>
             ))}
           </ul>
 
+          {/* ── CTA ── */}
           <a
             href="#contact"
-            className="navbar-cta btn"
+            className="navbar-cta-pill"
             onClick={(e) => { e.preventDefault(); handleNav('#contact') }}
           >
-            <span>✉</span> Hire Me
+            <span className="navbar-cta-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </span>
+            <span className="navbar-cta-text">Get in touch</span>
           </a>
 
+          {/* ── Hamburger (mobile) ── */}
           <button
             className={`menu-btn ${menuOpen ? 'open' : ''}`}
             onClick={() => setMenuOpen(!menuOpen)}
@@ -75,10 +107,11 @@ export default function Navbar() {
           >
             <span /><span /><span />
           </button>
+
         </div>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* ── Mobile Menu ── */}
       <div className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
         {navLinks.map((link, i) => (
           <a

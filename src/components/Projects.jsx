@@ -1,157 +1,165 @@
+import { Link } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+
 const projects = [
   {
-    image: '/student-council.png',
+    image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=1000&q=80',
     title: 'Student Council Website',
-    period: 'May 2025 – Jun 2025',
-    description:
-      'A fully responsive Student Council (OSIS) website built with Laravel to centralize school organization information and event announcements.',
-    features: [
-      'Centralized school org information & event announcements',
-      'Dynamic and interactive UI with Blade template engine',
-      'Announcement board, event schedules, structural data displays',
-      'Backend logic & database config with PHP & MySQL',
-    ],
-    stack: ['Laravel', 'PHP', 'MySQL', 'Blade', 'HTML', 'CSS', 'JavaScript'],
+    category: 'Laravel Website',
+    description: 'Full-stack platform built for student council operations, featuring event scheduling, announcements, and member portal.',
     githubUrl: 'https://github.com/zahir-web-developer/pions-main',
   },
   {
-    image: '/payroll.png',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1000&q=80',
     title: 'Payroll Service Web',
-    period: 'May 2025',
-    description:
-      'A full-featured payroll and employee management web app using Laravel + Filament Admin, centralizing employee data, attendance tracking, and payroll processing.',
-    features: [
-      'Full employee data management & attendance tracking',
-      'Automated payroll calculations reduced manual work by 60%',
-      'Secure role-based access control for multi-level admin permissions',
-      'Record management with comprehensive audit trails',
-    ],
-    stack: ['Laravel', 'PHP', 'Filament Admin', 'MySQL', 'Tailwind CSS'],
+    category: 'SaaS Platform',
+    description: 'Enterprise payroll management dashboard with automated tax calculations, employee management, and report generation.',
     githubUrl: 'https://github.com/zahir-web-developer/payroll',
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1000&q=80',
+    title: 'LSP Mobile App',
+    category: 'Mobile App',
+    description: 'Professional certification management app built with Flutter, allowing users to register for exams and manage certificates.',
+    githubUrl: 'https://github.com/zahir-web-developer',
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1000&q=80',
+    title: 'Codeat Platform',
+    category: 'EdTech Platform',
+    description: 'Interactive coding e-learning platform with course management, live coding playground, and student progress tracking.',
+    githubUrl: 'https://github.com/zahir-web-developer',
   },
 ]
 
 export default function Projects() {
+  const introRef = useRef(null)
+  const [introOpacity, setIntroOpacity] = useState(1)
+  const [introScale, setIntroScale] = useState(1)
+
+  // Only JS needed: intro text fade — background is pure CSS sticky
+  useEffect(() => {
+    const handleScroll = () => {
+      const intro = introRef.current
+      if (!intro) return
+      const introRect = intro.getBoundingClientRect()
+      const vh = window.innerHeight
+      const introCenter = introRect.top + introRect.height / 2
+      const distancePastCenter = vh / 2 - introCenter
+      const fadeRange = vh * 0.45
+      const rawOpacity = 1 - Math.max(0, distancePastCenter / fadeRange)
+      setIntroOpacity(Math.min(1, Math.max(0, rawOpacity)))
+      setIntroScale(1 - (1 - Math.min(1, Math.max(0, rawOpacity))) * 0.06)
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   return (
-    <section className="section" id="projects">
-      <div className="container">
-        <div className="section-label">Projects</div>
-        <h2 className="section-title">What I&apos;ve <span>Built</span></h2>
-        <p className="section-subtitle">
-          Real-world applications solving real problems — from school organizations to enterprise payroll systems.
-        </p>
+    <section id="projects" className="fw-section">
 
-        <div className="projects-grid">
-          {projects.map((project, i) => (
-            <div className="glass-card project-card" key={i}>
-              {/* Banner */}
-              <div 
-                className="project-banner" 
-                style={{ 
-                  background: 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)',
-                  padding: '1.25rem 1.25rem 0 1.25rem',
-                  height: '180px',
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  justifyContent: 'center',
-                  overflow: 'hidden',
-                  position: 'relative',
-                  borderBottom: '1px solid var(--border-light)'
-                }}
-              >
-                {project.image ? (
-                  <div 
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      background: '#ffffff',
-                      borderRadius: '8px 8px 0 0',
-                      boxShadow: '0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.04)',
-                      border: '1px solid rgba(0, 0, 0, 0.08)',
-                      overflow: 'hidden',
-                      display: 'flex',
-                      flexDirection: 'column'
-                    }}
-                  >
-                    {/* Browser Header Mockup */}
-                    <div 
-                      style={{
-                        height: '22px',
-                        background: '#f1f5f9',
-                        borderBottom: '1px solid rgba(0, 0, 0, 0.06)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        padding: '0 10px',
-                        gap: '5px',
-                        flexShrink: 0
-                      }}
-                    >
-                      <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#ef4444', display: 'inline-block' }} />
-                      <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#f59e0b', display: 'inline-block' }} />
-                      <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10b981', display: 'inline-block' }} />
-                    </div>
-                    {/* Image */}
-                    <div className="project-screenshot-wrapper">
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="project-screenshot-img"
-                      />
-                    </div>
-                  </div>
-                ) : (
-                  <span style={{ fontSize: '4rem', position: 'relative', zIndex: 1 }}>
-                    {project.emoji}
-                  </span>
-                )}
-              </div>
+      {/*
+        ── CSS Sticky Background Technique ──
+        fw-bg-wrapper: position:absolute inset:0 overflow:CLIP
+          ↳ "clip" clips children to section bounds but does NOT break sticky
+          ↳ "hidden" would break sticky — that's why we use "clip"
+        fw-bg-sticky: position:sticky top:0 height:100vh
+          ↳ sticks relative to the viewport (the real scroll container)
+          ↳ gets clipped by fw-bg-wrapper at section edges → no bleed-through
+        Zero JavaScript — zero jitter — perfectly smooth
+      */}
+      <div className="fw-bg-wrapper">
+        <div className="fw-bg-sticky" />
+      </div>
 
-              {/* Content */}
-              <div className="project-content">
-                <div className="project-title">{project.title}</div>
-                <div className="project-period">📅 {project.period}</div>
-                <p className="project-desc">{project.description}</p>
+      <div className="fw-container">
 
-                <ul className="project-features">
-                  {project.features.map((f, j) => (
-                    <li key={j}>{f}</li>
-                  ))}
-                </ul>
+        {/* ─── Fading Intro Header ─── */}
+        <div
+          className="fw-intro"
+          ref={introRef}
+          style={{
+            opacity: introOpacity,
+            transform: `scale(${introScale})`,
+          }}
+        >
+          <span className="fw-intro-tag">Featured Works</span>
+          <h2 className="fw-intro-title">
+            Real projects <br /> built with precision.
+          </h2>
+          <p className="fw-intro-sub">
+            A collection of recent projects where clarity, strong design, and real results come together.
+          </p>
+          <Link to="/works" className="navbar-cta-pill fw-see-all-btn">
+            <span className="navbar-cta-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </span>
+            <span className="navbar-cta-text">See All Work</span>
+          </Link>
+        </div>
 
-                <div className="project-stack">
-                  {project.stack.map((s) => (
-                    <span className="tag" key={s}>{s}</span>
-                  ))}
-                </div>
-
-                <div style={{ marginTop: '1.25rem', display: 'flex', gap: '0.5rem' }}>
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn-outline"
-                    style={{ fontSize: '0.8rem', padding: '0.5rem 1.1rem', flex: 1, justifyContent: 'center' }}
-                  >
-                    GitHub
+        {/* ─── Stacked Wide Project Cards ─── */}
+        <div className="fw-cards-stack">
+          {projects.map((proj, i) => (
+            <FadeInCard key={i} delay={i * 60}>
+              <div className="fw-wide-card">
+                <div className="fw-card-left">
+                  <span className="fw-card-category-pill">{proj.category}</span>
+                  <h3 className="fw-card-heading">{proj.title}</h3>
+                  <p className="fw-card-description">{proj.description}</p>
+                  <a href={proj.githubUrl} target="_blank" rel="noreferrer" className="fw-card-action-btn">
+                    <span>View Project</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
                   </a>
                 </div>
+                <div className="fw-card-right">
+                  <div className="fw-card-img-container">
+                    <img src={proj.image} alt={proj.title} className="fw-card-photo" />
+                  </div>
+                </div>
               </div>
-            </div>
+            </FadeInCard>
           ))}
         </div>
 
-        {/* CTA */}
-        <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
-          <a
-            href="https://github.com/zahir-web-developer"
-            target="_blank"
-            rel="noreferrer"
-            className="btn btn-outline"
-          >
-            See More on GitHub
-          </a>
-        </div>
       </div>
     </section>
+  )
+}
+
+function FadeInCard({ children, delay = 0 }) {
+  const ref = useRef(null)
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const obs = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setVisible(true); obs.disconnect() } },
+      { rootMargin: '0px 0px -80px 0px', threshold: 0.1 }
+    )
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
+
+  return (
+    <div
+      ref={ref}
+      className="fw-card-reveal"
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? 'translateY(0)' : 'translateY(48px)',
+        transition: `opacity 0.75s ease ${delay}ms, transform 0.75s cubic-bezier(0.25,1,0.5,1) ${delay}ms`,
+      }}
+    >
+      {children}
+    </div>
   )
 }
